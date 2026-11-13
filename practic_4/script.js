@@ -13,41 +13,35 @@ document.addEventListener('dragstart', (event) => {
     draggedElement = element;
 
     event.dataTransfer.setData(
+        'text/plain',
         element.dataset.type
     );
 
     event.dataTransfer.effectAllowed = 'move';
-    
-    
 });
 
-
-// document.addEventListener('dragend', () => {
-
-//     if (draggedElement && draggedElement.closest('.item')) {
-//         draggedElement.remove();
-//     }
-
-//     draggedElement = null;
-// });
-
-
 items.forEach(item => {
+
     item.addEventListener('dragover', (event) => {
         event.preventDefault();
+        item.classList.add('hovered');
     });
-
-
 
     item.addEventListener('drop', (event) => {
         event.preventDefault();
 
+        item.classList.remove('hovered');
+
+        if (!draggedElement) return;
+
         const sourceItem = draggedElement.closest('.item');
 
+        if (sourceItem === item) return;
 
         const targetElement = item.querySelector('img');
 
         if (targetElement) {
+
             if (sourceItem) {
                 sourceItem.appendChild(targetElement);
             } else {
@@ -60,7 +54,30 @@ items.forEach(item => {
         draggedElement = null;
         result.textContent = '';
     });
+
 });
+
+blockList.addEventListener('dragover', (event) => {
+    event.preventDefault();
+});
+
+blockList.addEventListener('drop', (event) => {
+    event.preventDefault();
+
+    if (!draggedElement) return;
+
+    const sourceItem = draggedElement.closest('.item');
+
+    if (sourceItem) {
+        sourceItem.appendChild(draggedElement)
+    };
+
+    blockList.appendChild(draggedElement);
+
+    draggedElement = null;
+    result.textContent = '';
+});
+
 
 checkButton.addEventListener('click', () => {
     let correct = 0;
