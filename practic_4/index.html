@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,34 +8,41 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="">
+    <main>
         <div class="block-list">
-            <img src="modules/Input.png" alt="">
-            <img src="modules/arrowNO.png" alt="">
-            <img src="modules/arrowYES.png" alt="">
-            <img src="modules/if.png" alt="">
-            <img src="modules/else.png" alt="">
-            <img src="modules/ifelse.png" alt="">
+            <img src="modules/Input.png" class="start-items" data-type="Input" draggable="true" alt="">
+            <img src="modules/arrowNO.png" class="start-items" data-type="arrowNO" draggable="true" alt="">
+            <img src="modules/arrowYES.png" class="start-items" data-type="arrowYES" draggable="true" alt="">
+            <img src="modules/if.png" class="start-items" data-type="if" draggable="true" alt="">
+            <img src="modules/else.png" class="start-items" data-type="else" draggable="true" alt="">
+            <img src="modules/ifelse.png" class="start-items" data-type="ifelse" draggable="true" alt="">
         </div>
+
         <div class="container">
-            <div class="">
+            <div>
                 <img src="modules/start.png" alt="">
             </div>
+
             <div class="block">
+                <div class="item" ></div>
+                <div class="item" data-answer="Input"></div>
+                <div class="item" ></div>
+                <div class="item" data-answer="arrowYES"></div>
+                <div class="item" data-answer="ifelse"></div>
+                <div class="item" data-answer="arrowNO"></div>
+                <div class="item" data-answer="if"></div>
                 <div class="item"></div>
-                <div class="item"><img src="modules/Input.png" alt=""></div>
-                <div class="item"></div>
-                <div class="item"><img src="modules/arrowYES.png" alt=""></div>
-                <div class="item"><img src="modules/ifelse.png" alt=""></div>
-                <div class="item"><img src="modules/arrowNO.png" alt=""></div>
-                <div class="item"><img src="modules/if.png" alt=""></div>
-                <div class="item"></div>
-                <div class="item"><img src="modules/else.png" alt=""></div>
+                <div class="item" data-answer="else"></div>
             </div>
             <div>
                 <img src="modules/end.png" alt="">
             </div>
         </div>
+
+        <button id="check">Проверить</button>
+        <p id="result"></p>
     </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
