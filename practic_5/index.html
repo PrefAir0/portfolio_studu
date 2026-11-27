@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Диаграмма закупок</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="chart-settings">
+        <h2>Диаграмма закупок</h2>
+
+        <div id="productsContainer">
+            <div class="product-input">
+                <input type="text" placeholder="Название товара" class="product-name">
+                <input type="number" placeholder="Цена" class="product-price" min="1">
+                <input type="number" placeholder="Количество" class="product-count" min="1">
+            </div>
+            <div class="product-input">
+                <input type="text" placeholder="Название товара" class="product-name">
+                <input type="number" placeholder="Цена" class="product-price" min="1">
+                <input type="number" placeholder="Количество" class="product-count" min="1">
+            </div>
+            <div class="product-input">
+                <input type="text" placeholder="Название товара" class="product-name">
+                <input type="number" placeholder="Цена" class="product-price" min="1">
+                <input type="number" placeholder="Количество" class="product-count" min="1">
+            </div>
+            <div class="product-input">
+                <input type="text" placeholder="Название товара" class="product-name">
+                <input type="number" placeholder="Цена" class="product-price" min="1">
+                <input type="number" placeholder="Количество" class="product-count" min="1">
+            </div>
+            <div class="product-input">
+                <input type="text" placeholder="Название товара" class="product-name">
+                <input type="number" placeholder="Цена" class="product-price" min="1">
+                <input type="number" placeholder="Количество" class="product-count" min="1">
+            </div>
+
+        </div>
+
+        <p>Добавление товаров</p>
+        <div class="buttons">
+            <button onclick="addProduct()">+</button>
+            <button onclick="removeProduct()">-</button>
+        </div>
+
+        <button id="draw-btn" onclick="drawChart()">Построить диаграмму</button>
+    </div>
+
+    <canvas id="purchaseChart" width="800" height="500"></canvas>
+
+    <script>
+        const chartCanvas = document.getElementById('purchaseChart');
+        const chartContext = chartCanvas.getContext('2d');
+        const productsContainer = document.getElementById('productsContainer');
+
+        function addProduct() {
+            const productBlock = document.createElement('div');
+
+            productBlock.className = 'product-input';
+
+            productBlock.innerHTML = `
+                <input type="text" placeholder="Название товара" class="product-name">
+                <input type="number" placeholder="Цена" class="product-price" min="1">
+                <input type="number" placeholder="Количество" class="product-count" min="1">
+            `;
+
+            productsContainer.appendChild(productBlock);
+        }
+
+        function removeProduct() {
+            const productBlocks = document.querySelectorAll('.product-input');
+
+            productsContainer.lastElementChild.remove();
+        }
+
+        function drawChart() {
+            chartContext.clearRect(0, 0, chartCanvas.width, chartCanvas.height);
+
+            const productBlocks = document.querySelectorAll('.product-input');
+            let purchaseData = [];
+            let highestValue = 0;
+
+            console.log(productBlocks.length)
+
+
+            if (productBlocks.length == 0){
+                alert("Отсутствуют товары. Для сравнение требуется минимум 2 товара")
+                return
+            }
+
+            
+            if (productBlocks.length == 1){
+                alert("Для сравнение требуется минимум 2 товара")
+                return
+            }
+
+            for (let block of productBlocks) {
+                let productName = block.querySelector('.product-name').value;
+                let productPrice = block.querySelector('.product-price').value;
+                let productCount = block.querySelector('.product-count').value;
+
+                if (
+                    productName === '' ||
+                    productPrice === '' ||
+                    productCount === '' ||
+                    Number(productPrice) <= 0 ||
+                    Number(productCount) <= 0
+                ) {
+                    alert('Введены не все значения');
+                    return;
+                }
+
+                let totalCost = Number(productPrice) * Number(productCount);
+
+                purchaseData.push({
+                    name: productName,
+                    total: totalCost
+                });
+
+                if (totalCost > highestValue) {
+                    highestValue = totalCost;
+                }
+            }
+
+            const leftMargin = 70;
+            const bottomMargin = 80;
+            const topMargin = 50;
+            const rightMargin = 50;
+
+            const graphWidth = chartCanvas.width - leftMargin - rightMargin;
+            const graphHeight = 370;
+            const graphBottom = chartCanvas.height - bottomMargin;
+
+            chartContext.beginPath();
+            chartContext.strokeStyle = "#333";
+            chartContext.lineWidth = 2;
+
+            chartContext.moveTo(leftMargin, topMargin);
+            chartContext.lineTo(leftMargin, graphBottom);
+            chartContext.lineTo(chartCanvas.width - rightMargin, graphBottom);
+
+            chartContext.stroke();
+
+            const divisionCount = 5;
+
+            for (let division = 0; division <= divisionCount; division++) {
+                let scaleValue = (highestValue / divisionCount) * division;
+                let positionY = graphBottom - (graphHeight / divisionCount) * division;
+
+                chartContext.beginPath();
+                chartContext.strokeStyle = "#eee";
+                chartContext.lineWidth = 1;
+
+                chartContext.moveTo(leftMargin, positionY);
+                chartContext.lineTo(chartCanvas.width - rightMargin, positionY);
+
+                chartContext.stroke();
+
+                chartContext.fillStyle = "#000";
+                chartContext.textAlign = "right";
+                chartContext.textBaseline = "middle";
+
+                chartContext.fillText(
+                    Math.round(scaleValue),
+                    leftMargin - 10,
+                    positionY
+                );
+            }
+
+            chartContext.textAlign = "center";
+            chartContext.textBaseline = "top";
+            chartContext.fillStyle = "#000";
+
+            chartContext.fillText(
+                "Закупки",
+                chartCanvas.width / 2,
+                10
+            );
+
+            const slotWidth = graphWidth / purchaseData.length;
+            const columnWidth = slotWidth * 0.6;
+
+            for (let index = 0; index < purchaseData.length; index++) {
+                let item = purchaseData[index];
+
+                let columnHeight = (item.total / highestValue) * graphHeight;
+
+                let columnX = leftMargin + slotWidth * index + (slotWidth - columnWidth) / 2;
+                let columnY = graphBottom - columnHeight;
+
+                chartContext.fillStyle = "#669255";
+
+                chartContext.fillRect(
+                    columnX,
+                    columnY,
+                    columnWidth,
+                    columnHeight
+                );
+
+                chartContext.save();
+
+                chartContext.translate(
+                    columnX + columnWidth / 2,
+                    graphBottom + 10
+                );
+
+                chartContext.textAlign = "center";
+                chartContext.textBaseline = "top";
+                chartContext.fillStyle = "#000";
+
+                chartContext.fillText(item.name, 0, 0, slotWidth - 5);
+
+                chartContext.restore();
+
+                // Стоимость
+                chartContext.fillStyle = "#000";
+                chartContext.textAlign = "center";
+                chartContext.textBaseline = "bottom";
+
+                chartContext.fillText(
+                    item.total,
+                    columnX + columnWidth / 2,
+                    columnY - 5
+                );
+            }
+        }
+    </script>
+</body>
+</html>

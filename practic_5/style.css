@@ -1,0 +1,86 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #222;
+    padding: 30px;
+}
+
+.buttons{
+    display: flex;
+    gap: 10px;
+    width: 200px;
+    border-radius: 5px;
+
+}
+
+.chart-settings {
+    max-width: 800px;
+    margin: 0 auto 30px;
+    padding: 25px;
+    background-color: #fff;
+    border-radius: 12px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+.product-input {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.product-input input {
+    width: 150px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+#draw-btn{
+
+}
+
+.product-input input:first-child {
+    flex: 2;
+}
+
+
+.chart-settings button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    background-color: #430df4;
+    color: #fff;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.chart-settings button:hover {
+    background-color: #1a3aab;
+}
+
+
+canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    background-color: #fff;
+    border-radius: 12px;
+    /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); */
+}
