@@ -1,0 +1,70 @@
+body{
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+}
+
+
+.nav{
+    display: flex;
+    gap: 15px;
+    font-size: 18px;
+    background-color: rgba(255, 255, 255, 0.116);
+    padding: 15px;
+    border-radius: 5px;
+}
+
+#nav-element:hover{
+    text-decoration: overline;
+
+}
+
+li{
+    list-style: none;
+}
+
+a{
+    color: black;
+}
+
+.left-navigation{
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: 25px;
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background-color: orangered;
+    color: white;
+    align-items: center;
+}
+
+header a{
+    color: white;
+}
+
+
+
+
+.logo p{
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.right-navigation{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.right-navigation button{
+    border: 1px solid white;
+    padding: 10px;
+    border-radius: 15px;
+}
